@@ -1,0 +1,111 @@
+<html>
+    <style>
+        .container{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .numbers{
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 10px 30px;
+            width:60%
+        }
+        .numbers button{
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 10px 10px;
+            margin-right: 70px;
+            font-size: 18px;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        #display{
+            display: flex;
+            width: 100%;
+            padding: 10px 30px;
+
+        }
+        #display input{
+            margin-right: 10px;
+            text-align: right;
+            height: 40px;
+            width: 55%;
+            padding: 10px 20px;
+        }
+        #display button{
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+            height: 40px;
+        }
+    </style>
+    <body>
+        <h1>Simple Calculator</h1>
+        
+        <div class="container">
+
+            <div id="display">
+                <input type="text" id="result" readonly>
+                <button onclick="deleteLast()">Del</button>
+            </div>
+
+            <div class="numbers">
+                <button onclick="appendNumber(this.value)" value="1">1</button>
+                <button onclick="appendNumber(this.value)" value="2">2</button>
+                <button onclick="appendNumber(this.value)" value="3">3</button>
+                <button onclick="addOp()">Add</button>
+                <button onclick="appendNumber(this.value)" value="4">4</button>
+                <button onclick="appendNumber(this.value)" value="5">5</button>
+                <button onclick="appendNumber(this.value)" value="6">6</button>
+                <button onclick="subOp()">Subtract</button>
+                <button onclick="appendNumber(this.value)" value="7">7</button>
+                <button onclick="appendNumber(this.value)" value="8">8</button>
+                <button onclick="appendNumber(this.value)" value="9">9</button>
+                <button onclick="mulOp()">Multiply</button>
+                <button onclick="appendNumber(this.value)" value="0">0</button>
+                <button onclick="clearDisplay()">C</button>
+                <button onclick="calculate()">=</button>
+                <button onclick="divOp()">Divide</button>
+            </div>
+            
+        </div>
+    </body>
+    <script>
+        function appendNumber(num){
+            result.value += num;
+        }
+        function deleteLast(){
+            result.value = result.value.slice(0, -1);
+        }
+        function clearDisplay(){
+            result.value = "";
+        }
+        function calculate(){
+            try{
+                result.value = eval(result.value);
+            }catch(e){
+                alert("Invalid expression");
+            }
+        }
+        function addOp(){
+            result.value += "+";
+        }
+        function subOp(){
+            result.value += "-";
+        }
+        function mulOp(){
+            result.value += "*";
+        }
+        function divOp(){
+            result.value += "/";
+        }
+    </script>
+</html>
